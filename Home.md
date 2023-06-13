@@ -10,6 +10,7 @@ Welcome to the iSpace-Project wiki!
 
 
 # インタラクションデータ(.pkl)作成
+`interaction_2d.py`で、
 ## csvファイルの作成
 ### csvファイル名について
 学習したい物とのインタラクションに対応したcsvファイルを作成する必要があります。
@@ -47,3 +48,54 @@ python3 interaction_init_2d.py
 入力して数秒待つと、カメラ映像が表示されます。**自分がカメラに映っている状態で**「q」キーを押してプログラムを終了させてください。<br>
 
 ![camera](https://github.com/ozaki-hr8/iSpace-Project/assets/126661780/beef9ec5-f610-43e7-b0cd-b4b2c6361f32)
+
+`/iSpace-Project/training_csv/`に空の.csvファイルが生成されていれば成功です。
+
+## 学習データの収集
+### コードの編集
+学習用のプログラムである`interaction_pre_2d.py`を実行する前に、コードを書き換える必要があります。
+
+まず、`interaction_pre_2d.py`をテキストエディタで開いてください。<br>
+
+40行目以降が以下のようになっているので、class_name変数に、学習内容が入るようコメントを外してください。
+```python
+#Book
+# class_name ="Holding Book"
+# class_name ="Reading Book"
+# class_name ="None"
+
+#Botttle
+class_name ="Holding Bottle"
+# class_name ="Drinking"
+# class_name ="None"
+
+...
+
+```
+
+250行目以降が以下のようになっているので、インタラクションする物体の部分のコメントを外してください。
+
+```python
+# if obj == '67': #cell phone
+#     x = float(xyxy[0]) / wval
+#     y = float(xyxy[1]) / hval
+#     w = float(xyxy[2] - xyxy[0]) / wval
+#     h = float(xyxy[3] - xyxy[1]) / hval
+# if obj == '73': #book
+#     x = float(xyxy[0]) / wval
+#     y = float(xyxy[1]) / hval
+#     w = float(xyxy[2] - xyxy[0]) / wval
+#     h = float(xyxy[3] - xyxy[1]) / hval
+#     z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
+# if obj == '66': #keyboard
+# x = float(xyxy[0]) / wval
+# y = float(xyxy[1]) / hval
+# w = float(xyxy[2] - xyxy[0]) / wval
+# h3= float(xyxy[3] - xyxy[1]) / hval
+if obj == '1': #bottle
+    x = float(xyxy[0]) / wval
+    y = float(xyxy[1]) / hval
+    w = float(xyxy[2] - xyxy[0]) / wval
+    h = float(xyxy[3] - xyxy[1]) / hval
+...
+```
