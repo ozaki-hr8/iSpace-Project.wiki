@@ -20,6 +20,7 @@ Welcome to the iSpace-Project wiki!
 |  本  |  book_2d.csv  |
 |  ボトル  |  bottle_2d.csv  |
 |  クッション  |  cushion_2d.csv  |
+|  携帯  |  cellphone_2d.csv  |
 
 csvファイルは、`interaction_init_2d.py`ファイルを編集した後に、実行する事で`/iSpace-Project/training_csv/`に生成されます。<br>
 
@@ -27,9 +28,19 @@ csvファイルは、`interaction_init_2d.py`ファイルを編集した後に�
 まず、`interaction_init_2d.py`をテキストエディタで開いてください<br><br>
 <img src="https://github.com/ozaki-hr8/iSpace-Project/assets/126661780/e5cc0c44-981b-46da-8ee8-9343c12a1ec7" width="640"><br>
 
+以下のように、コードの40行目にある`with open('training_csv/bottle_2d.csv',...`の、`bottle_2d.csv`の部分を学習する物体に応じて、書き換えて**保存**してください。
+
 ```python
-with open('training_csv/cellphone_2d.csv',mode='w' ,newline='') as f:
+with open('training_csv/bottle_2d.csv',mode='w' ,newline='') as f:  #ここを書き換える
     csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
     csv_writer.writerow(landmarks)
 break
+```
+
+### コードの実行
+ディレクトリ内を右クリックし、端末を開いてください。<br>
+その後、端末に以下のコマンドを入力してください<br>
+
+```
+python3 interaction_init_2d.py
 ```
