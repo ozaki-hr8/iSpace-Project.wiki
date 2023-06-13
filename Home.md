@@ -99,3 +99,10 @@ if obj == '1': #bottle
     h = float(xyxy[3] - xyxy[1]) / hval
 ...
 ```
+
+```python
+with open('training_csv/bottle_2d.csv',mode='a' ,newline='') as f:
+    if(x!=0):
+        csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
+        csv_writer.writerow(row)
+```
