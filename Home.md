@@ -106,3 +106,16 @@ with open('training_csv/bottle_2d.csv',mode='a' ,newline='') as f:
         csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
         csv_writer.writerow(row)
 ```
+
+### コードの実行
+
+ディレクトリ内を右クリックし、端末を開いてください。その後、端末に以下のコマンドを入力してください<br>
+
+```
+python3 interaction_pre_2d.py --source 6 --classes 9 1
+```
+
+|  引数名  |  説明  |
+| ---- | ---- |
+|  --source  |  カメラ番号の指定。異なるカメラからの映像が出た場合、2、4などに変更して対応してください。  |
+|  --classes  |  検知するターゲットのクラス番号。9がperson、1がbottleです。1の方を物に応じて変更してください。  |
