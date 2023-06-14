@@ -101,7 +101,7 @@ if obj == '1': #bottle
 
 ```python
 with open('training_csv/bottle_2d.csv',mode='a' ,newline='') as f:
-    if(x!=0):
+    if(x!=0 or class_name=='None'):
         csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
         csv_writer.writerow(row)
 ```
