@@ -9,7 +9,7 @@ Welcome to the iSpace-Project wiki!
 ![ispace-dir](https://github.com/ozaki-hr8/iSpace-Project/assets/126661780/5269f434-d69a-4129-b835-1e2505902177)
 
 
-# インタラクションデータ(.pkl)作成
+# インタラクションデータ(.csv)作成
 `interaction_2d.py`で、物体とのインタラクションを判別するために必要な学習データである.pklファイルの作成方法
 ## csvファイルの作成
 ### csvファイル名について
@@ -109,6 +109,8 @@ with open('training_csv/bottle_2d.csv',mode='a' ,newline='') as f:
 
 ### コードの実行
 
+**カメラに対象の物体が一切映らないように、片付けを行ってください**
+
 ディレクトリ内を右クリックし、端末を開いてください。その後、端末に以下のコマンドを入力してください<br>
 
 ```
@@ -119,3 +121,10 @@ python3 interaction_pre_2d.py --source 6 --classes 9 1
 | ---- | ---- |
 |  --source  |  カメラ番号の指定。異なるカメラからの映像が出た場合、2、4などに変更して対応してください。  |
 |  --classes  |  検知するターゲットのクラス番号。9がperson、1がbottleです。1の方を物に応じて変更してください。  |
+
+以下のような画面が出てきたら成功です。
+対象とのインタラクションを10秒ほど行った後に、「q」キーを押して画面を閉じてください。
+
+![capture](https://github.com/ozaki-hr8/iSpace-Project/assets/126661780/58c20c68-adfd-4487-8742-acccd7709e03)
+
+変数class_nameを編集し、同様の作業を対象の物体の全てのインタラクションについて行ってください。
