@@ -98,8 +98,7 @@ if obj == '1': #bottle
     h = float(xyxy[3] - xyxy[1]) / hval
 ...
 ```
-
-
+337行目以降が以下のようになっているので、`training_csv/bottle_2d.csv`の部分のcsvファイル名を物体に応じて書き換えてください。
 
 ```python
 with open('training_csv/bottle_2d.csv',mode='a' ,newline='') as f:
