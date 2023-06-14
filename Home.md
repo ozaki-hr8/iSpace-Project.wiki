@@ -10,7 +10,7 @@ Welcome to the iSpace-Project wiki!
 
 
 # インタラクションデータ(.pkl)作成
-`interaction_2d.py`で、
+`interaction_2d.py`で、物体とのインタラクションを判別するために必要な学習データである.pklファイルの作成方法
 ## csvファイルの作成
 ### csvファイル名について
 学習したい物とのインタラクションに対応したcsvファイルを作成する必要があります。
@@ -26,8 +26,7 @@ Welcome to the iSpace-Project wiki!
 csvファイルは、`interaction_init_2d.py`ファイルを編集した後に、実行する事で`/iSpace-Project/training_csv/`に生成されます。<br>
 
 ### コードの編集
-まず、`interaction_init_2d.py`をテキストエディタで開いてください<br><br>
-<img src="https://github.com/ozaki-hr8/iSpace-Project/assets/126661780/e5cc0c44-981b-46da-8ee8-9343c12a1ec7" width="640"><br>
+まず、`interaction_init_2d.py`をテキストエディタで開いてください<br>
 
 以下のように、コードの40行目にある`with open('training_csv/bottle_2d.csv',...`の、`bottle_2d.csv`の部分を学習する物体に応じて、書き換えて**保存**してください。
 
@@ -99,6 +98,8 @@ if obj == '1': #bottle
     h = float(xyxy[3] - xyxy[1]) / hval
 ...
 ```
+
+
 
 ```python
 with open('training_csv/bottle_2d.csv',mode='a' ,newline='') as f:
