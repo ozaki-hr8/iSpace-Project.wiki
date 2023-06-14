@@ -106,6 +106,9 @@ with open('training_csv/bottle_2d.csv',mode='a' ,newline='') as f:
         csv_writer.writerow(row)
 ```
 
+
+全ての書き換えが終わったら、**コードの保存**を忘れないようにしてください。
+
 ### コードの実行
 
 **カメラに対象の物体が一切映らないように、片付けを行ってください**
